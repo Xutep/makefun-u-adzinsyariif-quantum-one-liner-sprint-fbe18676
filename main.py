@@ -15,9 +15,12 @@ LINE = (
 
 
 def main() -> None:
+    text = LINE.strip()
+    if not 1 <= len(text) <= 280:
+        raise ValueError(f"line is {len(text)} characters, must be 1-280")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(text + "\n")
 
 
 if __name__ == "__main__":
